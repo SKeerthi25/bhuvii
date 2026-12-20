@@ -23,7 +23,10 @@ export const SITE_CONFIG = {
     "Hello Bhuvi Private Ltd, I would like to enquire about landscaping and garden services.",
   email: "Bvivekkumar44@gmail.com",
   domain: "www.Bhuviprivate.co.uk",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.bhuviprivate.co.uk",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
+    "https://www.bhuviprivate.co.uk",
   serviceRegion: "Bilston, Wolverhampton, Dudley, Walsall, Black Country & West Midlands",
   openingHours: [
     { days: "Monday – Friday", hours: "9:00 – 18:00" },
@@ -36,6 +39,7 @@ export const SITE_CONFIG = {
     googleReviews: "https://g.page/r/your-google-review-link",
   },
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
+  googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
   director: {
     name: "Bhuvaneshwari Madheshwaran",
     role: "Founder & Director",

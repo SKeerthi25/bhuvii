@@ -1,6 +1,31 @@
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export function JsonLd() {
+  const logoObject = {
+    "@type": "ImageObject",
+    url: `${SITE_CONFIG.url}/logo.png`,
+    width: 512,
+    height: 512,
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_CONFIG.name,
+    alternateName: [SITE_CONFIG.shortName, "Bhuvi Landscaping"],
+    url: SITE_CONFIG.url,
+  };
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+    logo: logoObject,
+    email: SITE_CONFIG.email,
+    telephone: SITE_CONFIG.phoneIntl,
+  };
+
   const localBusiness = {
     "@context": "https://schema.org",
     "@type": "LandscapingService",
@@ -8,6 +33,7 @@ export function JsonLd() {
     url: SITE_CONFIG.url,
     telephone: SITE_CONFIG.phoneIntl,
     email: SITE_CONFIG.email,
+    logo: logoObject,
     image: `${SITE_CONFIG.url}/images/hero-1.jpg`,
     description: SITE_CONFIG.description,
     address: {
@@ -50,6 +76,14 @@ export function JsonLd() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}

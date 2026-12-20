@@ -22,11 +22,31 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: `${SITE_CONFIG.name} | Luxury Landscaping & Garden Services West Midlands`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  ...(SITE_CONFIG.googleSiteVerification
+    ? {
+        verification: {
+          google: SITE_CONFIG.googleSiteVerification,
+        },
+      }
+    : {}),
   keywords: [
     "landscaping Bilston",
     "garden design Wolverhampton",
@@ -50,6 +70,12 @@ export const metadata: Metadata = {
         alt: "Luxury landscaped British garden by Bhuvi Private Ltd",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} | Transforming Outdoor Spaces Into Living Art`,
+    description: SITE_CONFIG.description,
+    images: ["/images/hero-1.jpg"],
   },
 };
 
